@@ -4,7 +4,7 @@ import { ref, watch } from 'vue';
 const titre = ref('');
 const description = ref('');
 const priorite = ref('');
-const statut = ref('');
+const statut = ref('À faire');
 const dateCreation = ref('');
 
 const props = defineProps(['carteAModifier'])
@@ -45,7 +45,7 @@ function creationTache() {
     titre.value = '';
     description.value = '';
     priorite.value = '';
-    statut.value = '';
+    statut.value = 'À faire';
     dateCreation.value = '';
 }
 

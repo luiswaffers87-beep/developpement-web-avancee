@@ -107,8 +107,7 @@ v-model Liaison double sens
 (formulaires)
 v-model="newCard.title"
 Computed Données calculées Filtrer les cartes par statut
-Watch Réagir aux changements de
-données
+Watch Réagir aux changements de données
 Sauvegarder dans localStorage
 Slots Réutilisation de composants Un Modal générique avec
 Persistance des données
@@ -211,14 +210,52 @@ Dernière remarque : Ce TP est volontairement ouvert pour vous laisser de la lib
 un point n’est pas clair, n’hésitez pas à me demander des précisions en cours.
 
 
-# Choix du sujet 
+# Choix du sujet
 
-J'ai chosit la version pro, une gestionnaire des tâches parce que j'en ai utilisé quelques uns auparavant, notament Notion, et je trouve qu'il n'est pas intuitif et il devient une problematique dans nos projets au lieu d'être un outil. 
+J'ai choisi la version pro, un gestionnaire de tâches, parce que j'en ai utilisé quelques-uns auparavant, notamment Notion, et je trouve qu'il n'est pas intuitif — il devient une problématique dans nos projets au lieu d'être un outil.
 
 
-# Fontionalité ajoutez
+# Fonctionnalités implémentées
 
-(À remplir à la fin)
+## Obligatoires
+
+**Tableau (Board)**
+5 colonnes fixes : À faire, En cours, En attente, Terminé, Abandonné. Les données sont stockées dans une liste plate unique (`cartes`), et un `computed` (`cartesByStatut`) distribue chaque carte dans la bonne colonne selon son statut.
+
+**Cartes**
+Chaque carte contient un titre, une description, une priorité (haute/moyenne/basse), un statut et une date d'échéance. Elles sont générées dynamiquement avec `v-for` via le composant `Card.vue`.
+
+**Ajout de cartes**
+Un formulaire dans une sidebar latérale permet d'ajouter une carte. Tous les champs sont liés avec `v-model`. Le titre est obligatoire (validation avant soumission). La priorité est sélectionnée via des boutons radio.
+
+**Modification de cartes**
+Un clic sur le crayon ouvre la sidebar en mode édition avec les champs pré-remplis. Un `watch` sur la prop `carteAModifier` détecte le changement et remplit le formulaire. Le bouton affiche "Modifier" au lieu d'"Ajouter".
+
+**Suppression de cartes**
+Le bouton supprimer est masqué avec `v-if` si la carte est en colonne "Terminé". Sinon, il émet un événement `supprimer-carte` qui remonte de `Card` → `Column` → `Board`, où la carte est filtrée hors de la liste.
+
+**Communication entre composants**
+- `props` : `Board` passe `colonne` et `cartes` à `Column`, qui passe `carte` à `Card`
+- `emit` : `Card` émet vers `Column` qui relaie vers `Board` pour la suppression et la modification
+
+**Rendu conditionnel**
+- `v-if` pour masquer le bouton supprimer sur les cartes terminées
+- `v-if` pour afficher un message "Aucune tâche" dans les colonnes vides
+- Classes dynamiques (`:class`) pour colorer les cartes et badges selon la priorité
+
+**Persistance (localStorage)**
+Un `watch` sur la liste `cartes` sauvegarde automatiquement à chaque modification. Les données sont restaurées au chargement de la page.
+
+## Bonus
+
+**Recherche dynamique**
+Un input dans le header filtre les cartes en temps réel. La recherche s'applique sur le titre et la description via un `computed` (`cartesFiltrees`). Sans valeur, toutes les cartes s'affichent.
+
+**Filtres par priorité**
+Trois boutons toggle dans le header (Haute / Moyenne / Basse) permettent de filtrer les cartes par priorité. Plusieurs filtres peuvent être actifs simultanément. La logique est intégrée dans `cartesFiltrees` avec la recherche.
+
+**Statistiques**
+Un bandeau sous le header affiche en temps réel le total de cartes, le pourcentage par statut et une barre de progression de complétion — calculés via un `computed`.
 
 
 ## Project Setup
