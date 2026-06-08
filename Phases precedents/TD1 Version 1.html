@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="fr"> 
+    <head>
+        <meta charset="utf-8">
+        <title>Serveur Sécurité - Monitoring - Version 1.0</title>
+        <link rel="stylesheet" href="style_td1_version1.css">
+        <script src="TD1 version1.js" defer></script>
+    </head>
+
+    <body>
+        <header>
+            <div class="logo">
+            <IMG SRC="logo.jpg" ALT="Logo non trouvé" title="Logo" />
+            </div>
+            <div class="title">
+            <h1>Serveur Sécurité - Monitoring</h1>
+            </div>
+            <div class="version">
+            <p>Version 1.0 - 2026-05-04</p>
+            </div>
+        </header>
+
+        <h2>Alertes de sécurité</h2>
+        <table id ="alertes">
+            <thead>
+            <tr>
+                <th> ID </th>
+                <th> Date </th>
+                <th> Adresse IP source </th>
+                <th> Type d'alerte </th>
+                <th> Niveau de sévérité </th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td> 1 </td>
+                <td> 2024-06-01 12:00:00 </td>
+                <td> 192.168.1.1 </td>
+                <td> Tentative de connexion </td>
+                <td> Élevé </td>
+            </tr>
+            <tr>
+                <td> 2 </td>
+                <td> 2024-06-01 12:05:00 </td>
+                <td> 192.168.1.2 </td>
+                <td> Accès non autorisé </td>
+                <td> Moyen </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <h2>Ajouter une règle</h2>
+        <form method ="post" action ="ajouter_regle.php">
+            <div>
+            <label for="port">Port :</label>
+            <input type ="text" name="port" id="port">
+            </div>
+            <div>
+            <label for="ip_source">IP source :</label>
+            <input type ="text" name="ip_source" id="ip_source">
+            </div>
+            <div>
+            <label for="type">Type :</label>
+            <select name="type" id="type">
+                <option value="Tentative connexion">Tentative de connexion</option>
+                <option value="Accès non autorisé">Accès non autorisé</option>
+                <option value="Autre">Autre</option>
+            </select>
+            </div>
+            <div>
+            <label for="severite">Sévérité :</label>
+            <select name="severite" id="severite">
+                <option value="Faible">Faible</option>
+                <option value="Moyen">Moyen</option>
+                <option value="Élevé">Élevé</option>
+            </select>
+            </div>
+
+            <div>
+            <label for="action">Action :</label>
+            <div>
+            <input type="radio" name="action" id="actoriser" value="actoriser">
+            <label for="actoriser">Actoriser</label>
+            <input type="radio" name="action" id="bloquer" value="bloquer">
+            <label for="bloquer">Bloquer</label>
+            </div></div>
+            <p>
+                <button type="button" onclick="afficherRegles() ">Envoyer</button>
+            </p>
+
+        </form>
+
+        <h2>Veille sécurité</h2>
+        
+        <article>
+            <h3>Nouvelle faille detectée</h3>
+            <p>Une vulnérabilité critique a été identifiée sur certains serveurs web.</p>
+            <h4><a href="rapport-faille.html" target="_blank">Lire le rapport</a></h4>
+        </article>
+
+        <article>
+            <h3>Mise à jour de sécurité</h3>
+            <p>Un correctif important est disponible pour les systèmes Linux.</p>
+            <h4><a href="rapport-faille.html" target="_blank">Voir les détails</a></h4>
+        </article>
+
+    </body>
+</html>

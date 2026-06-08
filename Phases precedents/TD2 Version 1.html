@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <title>Gestionnaire de stock - Version 1.0</title>
+        <link rel="stylesheet" href="style_td2_version1.css">
+        <script src="TD2 version 1.js" defer></script>
+    </head>
+
+    <body>
+        <header>
+            <img src="logo2.jpg" alt="Logo non trouvé" title="Logo" />
+            <h1>Gestionnaire de stock</h1>
+            <p>Version 1.0 - 2026-05-04</p>
+        </header>
+
+        <nav>
+            <input type="search" id="recherche" placeholder="Rechercher un produit...">
+            <button type="button" onclick="rechercherProduit()">Rechercher</button>
+        </nav>
+
+        <h2>Catalogue produits</h2>
+
+        <p id="message-vide" style="display:none;">Aucun produit ne correspond à votre recherche.</p>
+
+        <div id="catalogue">
+            <article>
+                <h3>Clavier mécanique</h3>
+                <p>Clavier RGB avec switches rapides pour gaming et bureautique.</p>
+                <p>Prix : 79€</p>
+                <p>Statut : En stock</p>
+            </article>
+
+            <article>
+                <h3>Souris ergonomique</h3>
+                <p>Souris sans fil avec précision haute performance.</p>
+                <p>Prix : 39€</p>
+                <p>Statut : Rupture de stock</p>
+            </article>
+
+            <article>
+                <h3>Écran 24 pouces</h3>
+                <p>Écran FULL HD idéal pour le travail et le multimédia.</p>
+                <p>Prix : 149€</p>
+                <p>Statut : En stock</p>
+            </article>
+        </div>
+
+        <h2>Ajouter un produit</h2>
+        <form onsubmit="return false;">
+            <div>
+                <label for="nom">Nom :</label>
+                <input type="text" id="nom">
+            </div>
+            <div>
+                <label for="description">Description :</label>
+                <input type="text" id="description">
+            </div>
+            <div>
+                <label for="prix">Prix (€) :</label>
+                <input type="text" id="prix">
+            </div>
+            <div>
+                <label for="statut">Statut :</label>
+                <select id="statut">
+                    <option value="En stock">En stock</option>
+                    <option value="Rupture de stock">Rupture de stock</option>
+                    <option value="Autre">Autre</option>
+                </select>
+            </div>
+            <p>
+                <button type="button" onclick="ajouterProduit()">Ajouter</button>
+            </p>
+        </form>
+
+    </body>
+</html>

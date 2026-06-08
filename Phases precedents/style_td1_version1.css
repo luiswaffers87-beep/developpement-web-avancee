@@ -1,0 +1,61 @@
+body{
+    font-family: Cambria;
+    background-color:beige;
+}
+
+header{
+    background-color:bisque;
+    width: auto;
+    display: flex;
+    align-items: center;
+}
+
+header.logo{
+    width: 1.2em;
+    height: auto;
+    vertical-align: middle;     
+}
+
+header.title{
+    width: 1.2em;
+    height: auto;
+    vertical-align: center;     
+}
+
+header.version{
+    width: 1.2em;
+    height: auto;
+    vertical-align:baseline;     
+}
+
+table{ 
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid salmon;
+}
+
+th, td, tbody{
+    border: 1px solid salmon;
+    padding: 10px;
+}
+
+thead{
+    background-color: bisque;
+    border: 2px solid salmon;
+    padding: 10px;
+}
+
+button{
+    background-color: bisque;
+    border: 2px solid salmon;
+    padding: 10px;
+    cursor: pointer;
+}
+
+article{
+    background-color: bisque;
+    border: 2px solid salmon;
+    padding: 10px;
+    margin-top: 10px;
+}
