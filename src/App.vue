@@ -1,5 +1,15 @@
-<script setup></script>
+<script setup>
 
-<template>/template> </template>
+import Board from './components/Board.vue';
 
-<style scoped></style>
+</script>
+
+
+<template>
+  <Board />
+</template>
+
+
+<style scoped>
+
+</style>
